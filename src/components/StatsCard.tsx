@@ -11,17 +11,17 @@ interface StatsCardProps {
 
 export function StatsCard({ title, value, icon: Icon, variant = 'default', onClick }: StatsCardProps) {
   const variantClasses = {
-    default: 'bg-primary text-primary-foreground',
-    success: 'bg-success text-success-foreground',
-    warning: 'bg-warning text-warning-foreground',
-    destructive: 'bg-destructive text-destructive-foreground',
+    default: 'text-white',
+    success: 'text-white',
+    warning: 'text-white',
+    destructive: 'text-white',
   };
 
   return (
     <Card 
       className={`p-4 cursor-pointer transition-all hover:scale-105 ${variantClasses[variant]}`}
       onClick={onClick}
-      style={{ boxShadow: 'var(--shadow-card)' }}
+      style={{ backgroundColor: '#205862', boxShadow: 'var(--shadow-card)' }}
     >
       <div className="flex items-center justify-between">
         <div className="flex-1">

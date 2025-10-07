@@ -49,14 +49,14 @@ export function AppSidebar() {
     isActive
   }: {
     isActive: boolean;
-  }) => `transition-all ${isActive ? "bg-primary text-primary-foreground font-medium" : "hover:bg-muted/80"}`;
+  }) => `transition-all text-black ${isActive ? "bg-primary text-primary-foreground font-medium" : "hover:bg-muted/80"}`;
   return <Sidebar className={`border-r transition-all ${collapsed ? "w-16" : "w-64"}`} collapsible="icon">
       <SidebarContent className="bg-sidebar">
         {/* Logo e Perfil */}
         <div className={`p-4 border-b ${collapsed ? "flex justify-center" : ""}`}>
-          {collapsed ? <img src={logoCref} alt="CREF" className="h-10 w-10 object-contain" /> : <>
+          {collapsed ? <img src={logoCref} alt="CREF" className="h-10 w-10 object-contain rounded-lg" /> : <>
               <div className="flex justify-center mb-4">
-                <img src={logoCref} alt="CREF 22/ES" className="h-16 w-auto object-contain" />
+                <img src={logoCref} alt="CREF 22/ES" className="h-16 w-auto object-contain rounded-lg" />
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Avatar className="h-20 w-20 border-4 border-primary/20">
@@ -81,8 +81,8 @@ export function AppSidebar() {
               {menuItems.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span className="text-slate-950">{item.title}</span>}
+                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5 text-black`} />
+                      {!collapsed && <span className="text-black">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -98,8 +98,8 @@ export function AppSidebar() {
               {searchItems.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span className="text-slate-950">{item.title}</span>}
+                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5 text-black`} />
+                      {!collapsed && <span className="text-black">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -115,15 +115,15 @@ export function AppSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild>
                     <NavLink to="/minha-conta" end className={getNavCls}>
-                      <User className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span>Minha Conta</span>}
+                      <User className={`${collapsed ? "" : "mr-3"} h-5 w-5 text-black`} />
+                      {!collapsed && <span className="text-black">Minha Conta</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton onClick={logout} className="hover:bg-destructive/10 hover:text-destructive">
-                    <LogOut className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                    {!collapsed && <span>Sair</span>}
+                    <LogOut className={`${collapsed ? "" : "mr-3"} h-5 w-5 text-black`} />
+                    {!collapsed && <span className="text-black">Sair</span>}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>

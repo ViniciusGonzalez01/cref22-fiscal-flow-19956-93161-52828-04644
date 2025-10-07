@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import logoCref from '@/assets/logo-cref.png';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -46,8 +47,8 @@ export default function Login() {
     <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ background: 'var(--gradient-primary)' }}>
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-card mb-4">
-            <span className="text-4xl font-bold text-primary">CF</span>
+          <div className="inline-flex items-center justify-center mb-4">
+            <img src={logoCref} alt="CREF 22/ES" className="h-24 w-auto object-contain rounded-lg bg-white p-2" />
           </div>
           <h1 className="text-3xl font-bold text-card">CREF22 / ES</h1>
           <p className="text-card/90">Sistema de Fiscalização</p>
