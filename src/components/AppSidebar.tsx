@@ -49,7 +49,7 @@ export function AppSidebar() {
     isActive
   }: {
     isActive: boolean;
-  }) => `transition-all ${isActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium" : "text-sidebar-foreground hover:bg-sidebar-accent/50"}`;
+  }) => `transition-all text-[#cbd5e1] ${isActive ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/50"}`;
   return <Sidebar className={`border-r transition-all ${collapsed ? "w-16" : "w-64"}`} collapsible="icon">
       <SidebarContent className="bg-sidebar">
         {/* Logo e Perfil */}
