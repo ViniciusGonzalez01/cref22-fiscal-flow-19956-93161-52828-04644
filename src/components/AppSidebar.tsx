@@ -50,24 +50,24 @@ export function AppSidebar() {
   }: {
     isActive: boolean;
   }) => `transition-all text-[#cbd5e1] ${isActive ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/50"}`;
-  return <Sidebar className={`border-r transition-all ${collapsed ? "w-14 md:w-16" : "w-56 md:w-64"}`} collapsible="icon">
+  return <Sidebar className={`border-r transition-all ${collapsed ? "w-16" : "w-64"}`} collapsible="icon">
       <SidebarContent className="bg-sidebar">
         {/* Logo e Perfil */}
-        <div className={`p-3 md:p-4 border-b ${collapsed ? "flex justify-center" : ""}`}>
-          {collapsed ? <img src={logoCref} alt="CREF" className="h-8 w-8 md:h-10 md:w-10 object-contain rounded-lg" /> : <>
-              <div className="flex justify-center mb-3 md:mb-4">
+        <div className={`p-4 border-b ${collapsed ? "flex justify-center" : ""}`}>
+          {collapsed ? <img src={logoCref} alt="CREF" className="h-10 w-10 object-contain rounded-lg" /> : <>
+              <div className="flex justify-center mb-4">
                 
               </div>
               <div className="flex flex-col items-center gap-2">
-                <Avatar className="h-16 w-16 md:h-20 md:w-20 border-4 border-primary/20">
+                <Avatar className="h-20 w-20 border-4 border-primary/20">
                   <AvatarImage src="" alt={usuario?.nome || "Usuário"} />
-                  <AvatarFallback className="bg-primary text-primary-foreground text-base md:text-lg">
+                  <AvatarFallback className="bg-primary text-primary-foreground text-lg">
                     {usuario?.nome?.charAt(0).toUpperCase() || "U"}
                   </AvatarFallback>
                 </Avatar>
                 <div className="text-center">
-                  <p className="font-semibold text-xs md:text-sm">{usuario?.nome || "Usuário"}</p>
-                  <p className="text-[10px] md:text-xs text-muted-foreground">{usuario?.perfil || "Fiscal"}</p>
+                  <p className="font-semibold text-sm">{usuario?.nome || "Usuário"}</p>
+                  <p className="text-xs text-muted-foreground">{usuario?.perfil || "Fiscal"}</p>
                 </div>
               </div>
             </>}
@@ -75,14 +75,14 @@ export function AppSidebar() {
 
         {/* Menu Principal */}
         <SidebarGroup>
-          {!collapsed && <SidebarGroupLabel className="text-[10px] md:text-xs font-semibold uppercase tracking-wide">Navegação</SidebarGroupLabel>}
+          {!collapsed && <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wide">Navegação</SidebarGroupLabel>}
           <SidebarGroupContent>
             <SidebarMenu>
               {menuItems.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-2 md:mr-3"} h-4 w-4 md:h-5 md:w-5`} />
-                      {!collapsed && <span className="text-slate-300 text-xs md:text-sm">{item.title}</span>}
+                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
+                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -92,14 +92,14 @@ export function AppSidebar() {
 
         {/* Menu de Pesquisa */}
         <SidebarGroup>
-          {!collapsed && <SidebarGroupLabel className="text-[10px] md:text-xs font-semibold uppercase tracking-wide">Pesquisar</SidebarGroupLabel>}
+          {!collapsed && <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wide">Pesquisar</SidebarGroupLabel>}
           <SidebarGroupContent>
             <SidebarMenu>
               {searchItems.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-2 md:mr-3"} h-4 w-4 md:h-5 md:w-5`} />
-                      {!collapsed && <span className="text-slate-300 text-xs md:text-sm">{item.title}</span>}
+                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
+                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -115,15 +115,15 @@ export function AppSidebar() {
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild>
                     <NavLink to="/minha-conta" end className={getNavCls}>
-                      <User className={`${collapsed ? "" : "mr-2 md:mr-3"} h-4 w-4 md:h-5 md:w-5`} />
-                      {!collapsed && <span className="text-slate-400 text-xs md:text-sm">Minha Conta</span>}
+                      <User className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
+                      {!collapsed && <span className="text-slate-400">Minha Conta</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton onClick={logout} className="text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive">
-                    <LogOut className={`${collapsed ? "" : "mr-2 md:mr-3"} h-4 w-4 md:h-5 md:w-5`} />
-                    {!collapsed && <span className="text-xs md:text-sm">Sair</span>}
+                    <LogOut className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
+                    {!collapsed && <span>Sair</span>}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
