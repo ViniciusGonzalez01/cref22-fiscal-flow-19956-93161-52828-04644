@@ -82,7 +82,7 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
                       <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span>{item.title}</span>}
+                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -99,7 +99,7 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
                       <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span>{item.title}</span>}
+                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
@@ -116,7 +116,7 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink to="/minha-conta" end className={getNavCls}>
                       <User className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span>Minha Conta</span>}
+                      {!collapsed && <span className="text-slate-400">Minha Conta</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
