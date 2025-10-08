@@ -56,7 +56,7 @@ export function AppSidebar() {
         <div className={`p-4 border-b ${collapsed ? "flex justify-center" : ""}`}>
           {collapsed ? <img src={logoCref} alt="CREF" className="h-10 w-10 object-contain rounded-lg" /> : <>
               <div className="flex justify-center mb-4">
-                <img src={logoCref} alt="CREF 22/ES" className="h-16 w-auto object-contain rounded-lg" />
+                
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Avatar className="h-20 w-20 border-4 border-primary/20">
