@@ -112,11 +112,52 @@ export default function Login() {
             </div>
           </form>
 
-          <div className="mt-6 p-3 bg-muted rounded-md text-xs text-muted-foreground">
-            <p className="font-medium mb-1">Contas de teste:</p>
-            <p>Fiscal: fiscal.teste@cref22.com</p>
-            <p>Gestor: gestor.teste@cref22.com</p>
-            <p className="mt-1">Senha: Teste@123</p>
+          <div className="mt-6 p-3 bg-muted rounded-md text-xs space-y-2">
+            <p className="font-medium mb-2 text-muted-foreground">Contas de teste:</p>
+            
+            <div className="flex items-center justify-between gap-2 p-2 bg-background rounded">
+              <div>
+                <p className="font-medium text-foreground">Fiscal</p>
+                <p className="text-muted-foreground">fiscal.teste@cref22.com</p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setEmail('fiscal.teste@cref22.com');
+                  setSenha('Teste@123');
+                  setTimeout(() => {
+                    handleSubmit(new Event('submit') as any);
+                  }, 100);
+                }}
+                disabled={loading}
+              >
+                Login
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 p-2 bg-background rounded">
+              <div>
+                <p className="font-medium text-foreground">Gestor</p>
+                <p className="text-muted-foreground">gestor.teste@cref22.com</p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setEmail('gestor.teste@cref22.com');
+                  setSenha('Teste@123');
+                  setTimeout(() => {
+                    handleSubmit(new Event('submit') as any);
+                  }, 100);
+                }}
+                disabled={loading}
+              >
+                Login
+              </Button>
+            </div>
           </div>
         </Card>
       </div>
