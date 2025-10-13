@@ -17,10 +17,8 @@ export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!email || !senha) {
+  const performLogin = async (emailValue: string, senhaValue: string) => {
+    if (!emailValue || !senhaValue) {
       toast.error('Preencha todos os campos');
       return;
     }
@@ -28,7 +26,7 @@ export default function Login() {
     setLoading(true);
     
     try {
-      const success = await login(email, senha);
+      const success = await login(emailValue, senhaValue);
       
       if (success) {
         toast.success('Login realizado com sucesso!');
@@ -41,6 +39,11 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await performLogin(email, senha);
   };
 
   return (
@@ -124,13 +127,7 @@ export default function Login() {
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => {
-                  setEmail('fiscal.teste@cref22.com');
-                  setSenha('Teste@123');
-                  setTimeout(() => {
-                    handleSubmit(new Event('submit') as any);
-                  }, 100);
-                }}
+                onClick={() => performLogin('fiscal.teste@cref22.com', 'Teste@123')}
                 disabled={loading}
               >
                 Login
@@ -146,13 +143,7 @@ export default function Login() {
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => {
-                  setEmail('gestor.teste@cref22.com');
-                  setSenha('Teste@123');
-                  setTimeout(() => {
-                    handleSubmit(new Event('submit') as any);
-                  }, 100);
-                }}
+                onClick={() => performLogin('gestor.teste@cref22.com', 'Teste@123')}
                 disabled={loading}
               >
                 Login
