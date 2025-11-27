@@ -1,135 +1,135 @@
-import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, FileText, Calendar, Map, Search, Building2, User, ClipboardList, LogOut } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useAuth } from "@/contexts/AuthContext";
-import logoCref from "@/assets/logo-cref.png";
-const menuItems = [{
-  title: "Dashboard",
-  url: "/dashboard",
-  icon: LayoutDashboard
-}, {
-  title: "Nova Fiscalização",
-  url: "/nova-fiscalizacao",
-  icon: ClipboardList
-}, {
-  title: "Fiscalizações",
-  url: "/fiscalizacoes",
-  icon: FileText
-}, {
-  title: "Agenda",
-  url: "/agenda",
-  icon: Calendar
-}, {
-  title: "Rota",
-  url: "/rota-fiscalizacoes",
-  icon: Map
-}];
-const searchItems = [{
-  title: "Pesquisar Profissional",
-  url: "/pesquisar-profissional",
-  icon: User
-}, {
-  title: "Pesquisar Estabelecimento",
-  url: "/pesquisar-estabelecimento",
-  icon: Building2
-}];
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  useSidebar,
+} from '@/components/ui/sidebar';
+import { LayoutDashboard, CreditCard, LogOut, User, GraduationCap } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+
+const menuItems = [
+  { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
+];
+
 export function AppSidebar() {
-  const {
-    state
-  } = useSidebar();
+  const { user, logout } = useAuth();
   const location = useLocation();
-  const {
-    usuario,
-    logout
-  } = useAuth();
-  const collapsed = state === "collapsed";
+  const navigate = useNavigate();
+  const { state } = useSidebar();
+  const isCollapsed = state === 'collapsed';
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   const isActive = (path: string) => location.pathname === path;
-  const getNavCls = ({
-    isActive
-  }: {
-    isActive: boolean;
-  }) => `transition-all text-[#cbd5e1] ${isActive ? "bg-sidebar-accent font-medium" : "hover:bg-sidebar-accent/50"}`;
-  return <Sidebar className={`border-r transition-all ${collapsed ? "w-16" : "w-64"}`} collapsible="icon">
-      <SidebarContent className="bg-sidebar">
-        {/* Logo e Perfil */}
-        <div className={`p-4 border-b ${collapsed ? "flex justify-center" : ""}`}>
-          {collapsed ? <img src={logoCref} alt="CREF" className="h-10 w-10 object-contain rounded-lg" /> : <>
-              <div className="flex justify-center mb-4">
-                
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <Avatar className="h-20 w-20 border-4 border-primary/20">
-                  <AvatarImage src="" alt={usuario?.nome || "Usuário"} />
-                  <AvatarFallback className="bg-primary text-primary-foreground text-lg">
-                    {usuario?.nome?.charAt(0).toUpperCase() || "U"}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="text-center">
-                  <p className="font-semibold text-sm">{usuario?.nome || "Usuário"}</p>
-                  <p className="text-xs text-muted-foreground">{usuario?.perfil || "Fiscal"}</p>
-                </div>
-              </div>
-            </>}
-        </div>
 
-        {/* Menu Principal */}
+  const getNavCls = (path: string) => {
+    return isActive(path)
+      ? 'bg-primary text-primary-foreground font-medium'
+      : 'hover:bg-muted/50';
+  };
+
+  // Verifica se o usuário pode ver o menu de Planos
+  const canViewPlans = user?.role === 'Gestor de Rede' || user?.role === 'Gestor de Escola';
+
+  return (
+    <Sidebar collapsible="icon" className={isCollapsed ? 'w-14' : 'w-64'}>
+      <SidebarContent>
+        {!isCollapsed && (
+          <div className="p-4 border-b">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <GraduationCap className="w-6 h-6 text-primary-foreground" />
+              </div>
+              <div className="flex-1">
+                <h2 className="font-bold text-lg text-foreground">Sistema</h2>
+                <p className="text-xs text-muted-foreground">Gestão Educacional</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!isCollapsed && user && (
+          <div className="p-4 border-b">
+            <div className="flex items-center gap-3">
+              <Avatar className="h-10 w-10">
+                <AvatarFallback className="bg-primary text-primary-foreground">
+                  {user.nome.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1 overflow-hidden">
+                <p className="font-medium text-sm text-foreground truncate">{user.nome}</p>
+                <p className="text-xs text-muted-foreground truncate">{user.role}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <SidebarGroup>
-          {!collapsed && <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wide">Navegação</SidebarGroupLabel>}
+          <SidebarGroupLabel>Menu Principal</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {menuItems.map(item => <SidebarMenuItem key={item.title}>
+              {menuItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>)}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        {/* Menu de Pesquisa */}
-        <SidebarGroup>
-          {!collapsed && <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wide">Pesquisar</SidebarGroupLabel>}
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {searchItems.map(item => <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <NavLink to={item.url} end className={getNavCls}>
-                      <item.icon className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span className="text-slate-300">{item.title}</span>}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>)}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        {/* Minha Conta e Logout */}
-        <div className="mt-auto border-t">
-          <SidebarGroup>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <NavLink to="/minha-conta" end className={getNavCls}>
-                      <User className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                      {!collapsed && <span className="text-slate-400">Minha Conta</span>}
+                    <NavLink to={item.url} className={getNavCls(item.url)}>
+                      <item.icon className={isCollapsed ? 'h-5 w-5' : 'mr-3 h-5 w-5'} />
+                      {!isCollapsed && <span>{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+              ))}
+
+              {canViewPlans && (
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={logout} className="text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive">
-                    <LogOut className={`${collapsed ? "" : "mr-3"} h-5 w-5`} />
-                    {!collapsed && <span>Sair</span>}
+                  <SidebarMenuButton asChild>
+                    <NavLink to="/planos" className={getNavCls('/planos')}>
+                      <CreditCard className={isCollapsed ? 'h-5 w-5' : 'mr-3 h-5 w-5'} />
+                      {!isCollapsed && <span>Planos</span>}
+                    </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </div>
+              )}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
-    </Sidebar>;
+
+      <SidebarFooter className="p-4 border-t">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <NavLink to="/minha-conta" className={getNavCls('/minha-conta')}>
+                <User className={isCollapsed ? 'h-5 w-5' : 'mr-3 h-5 w-5'} />
+                {!isCollapsed && <span>Minha Conta</span>}
+              </NavLink>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={handleLogout}
+              >
+                <LogOut className={isCollapsed ? 'h-5 w-5' : 'mr-3 h-5 w-5'} />
+                {!isCollapsed && <span>Sair</span>}
+              </Button>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
 }

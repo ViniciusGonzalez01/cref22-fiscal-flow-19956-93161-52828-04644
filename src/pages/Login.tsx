@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
-import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
-import logoCref from '@/assets/logo-cref.png';
+import { Loader2, GraduationCap } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -32,10 +30,10 @@ export default function Login() {
         toast.success('Login realizado com sucesso!');
         navigate('/dashboard');
       } else {
-        toast.error('Credenciais inválidas');
+        toast.error('Email ou senha inválidos');
       }
     } catch (error) {
-      toast.error('Erro ao fazer login');
+      toast.error('Erro ao fazer login. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -47,111 +45,101 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ background: 'var(--gradient-primary)' }}>
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center mb-4">
-            <img src={logoCref} alt="CREF 22/ES" className="h-24 w-auto object-contain rounded-lg bg-white p-2" />
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 p-4">
+      <Card className="w-full max-w-md p-8 shadow-xl">
+        <div className="flex flex-col items-center mb-8">
+          <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4">
+            <GraduationCap className="w-10 h-10 text-primary-foreground" />
           </div>
-          <h1 className="text-3xl font-bold text-card">CREF22 / ES</h1>
-          <p className="text-card/90">Sistema de Fiscalização</p>
+          <h1 className="text-3xl font-bold text-foreground">Sistema de Gestão</h1>
+          <p className="text-muted-foreground mt-2">Faça login para continuar</p>
         </div>
 
-        <Card className="p-6" style={{ boxShadow: 'var(--shadow-elevated)' }}>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">E-mail</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="seu.email@cref22.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="senha">Senha</Label>
-              <div className="relative">
-                <Input
-                  id="senha"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="••••••••"
-                  value={senha}
-                  onChange={(e) => setSenha(e.target.value)}
-                  disabled={loading}
-                  className="pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            <Button 
-              type="submit" 
-              className="w-full" 
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="seu@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
-            >
-              {loading ? (
-                <>Autenticando...</>
-              ) : (
-                <>
-                  <LogIn className="mr-2 h-4 w-4" />
-                  Entrar
-                </>
-              )}
-            </Button>
-
-            <div className="text-center">
-              <a href="#" className="text-sm text-primary hover:underline">
-                Esqueci minha senha
-              </a>
-            </div>
-          </form>
-
-          <div className="mt-6 p-3 bg-muted rounded-md text-xs space-y-2">
-            <p className="font-medium mb-2 text-muted-foreground">Contas de teste:</p>
-            
-            <div className="flex items-center justify-between gap-2 p-2 bg-background rounded">
-              <div>
-                <p className="font-medium text-foreground">Fiscal</p>
-                <p className="text-muted-foreground">fiscal.teste@cref22.com</p>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => performLogin('fiscal.teste@cref22.com', 'Teste@123')}
-                disabled={loading}
-              >
-                Login
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-between gap-2 p-2 bg-background rounded">
-              <div>
-                <p className="font-medium text-foreground">Gestor</p>
-                <p className="text-muted-foreground">gestor.teste@cref22.com</p>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => performLogin('gestor.teste@cref22.com', 'Teste@123')}
-                disabled={loading}
-              >
-                Login
-              </Button>
-            </div>
+            />
           </div>
-        </Card>
-      </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="senha">Senha</Label>
+            <Input
+              id="senha"
+              type="password"
+              placeholder="••••••••"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              disabled={loading}
+            />
+          </div>
+
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            Entrar
+          </Button>
+
+          <div className="mt-6 p-4 bg-muted rounded-lg space-y-3">
+            <p className="font-medium text-sm mb-3 text-muted-foreground">Contas de teste:</p>
+            
+            <div className="flex items-center justify-between gap-2 p-3 bg-background rounded-md">
+              <div className="flex-1">
+                <p className="font-medium text-sm text-foreground">Gestor de Rede</p>
+                <p className="text-xs text-muted-foreground">gestor.rede@exemplo.com</p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => performLogin('gestor.rede@exemplo.com', 'Senha@123')}
+                disabled={loading}
+              >
+                Login
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 p-3 bg-background rounded-md">
+              <div className="flex-1">
+                <p className="font-medium text-sm text-foreground">Gestor de Escola</p>
+                <p className="text-xs text-muted-foreground">gestor.escola@exemplo.com</p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => performLogin('gestor.escola@exemplo.com', 'Senha@123')}
+                disabled={loading}
+              >
+                Login
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 p-3 bg-background rounded-md">
+              <div className="flex-1">
+                <p className="font-medium text-sm text-foreground">Fiscal</p>
+                <p className="text-xs text-muted-foreground">fiscal@exemplo.com</p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => performLogin('fiscal@exemplo.com', 'Senha@123')}
+                disabled={loading}
+              >
+                Login
+              </Button>
+            </div>
+
+            <p className="text-xs text-muted-foreground text-center mt-2">Senha: Senha@123</p>
+          </div>
+        </form>
+      </Card>
     </div>
   );
 }

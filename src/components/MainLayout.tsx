@@ -20,7 +20,7 @@ export function MainLayout({ children }: MainLayoutProps) {
               <Menu className="h-5 w-5" />
             </SidebarTrigger>
             <div className="ml-4">
-              <h2 className="text-lg font-semibold text-foreground">Sistema de Fiscalização</h2>
+              <h2 className="text-lg font-semibold text-foreground">Sistema de Gestão</h2>
             </div>
           </header>
 
