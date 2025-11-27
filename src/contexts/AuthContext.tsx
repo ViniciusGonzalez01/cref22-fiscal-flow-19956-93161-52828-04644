@@ -1,9 +1,9 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Usuario } from '@/types/fiscalizacao';
-import { mockUsuarios } from '@/data/mockData';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { User } from '@/types';
+import { mockUsers } from '@/data/mockPlans';
 
 interface AuthContextType {
-  usuario: Usuario | null;
+  user: User | null;
   login: (email: string, senha: string) => Promise<boolean>;
   logout: () => void;
   isAuthenticated: boolean;
@@ -12,17 +12,16 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [usuario, setUsuario] = useState<Usuario | null>(null);
+  const [user, setUser] = useState<User | null>(null);
 
   const login = async (email: string, senha: string): Promise<boolean> => {
-    // Simulação de autenticação
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 1000));
     
-    const user = mockUsuarios.find(u => u.email === email);
+    const foundUser = mockUsers.find(u => u.email === email);
     
-    if (user && senha === 'Teste@123') {
-      setUsuario(user);
-      localStorage.setItem('usuario', JSON.stringify(user));
+    if (foundUser && senha === 'Senha@123') {
+      setUser(foundUser);
+      localStorage.setItem('user', JSON.stringify(foundUser));
       return true;
     }
     
@@ -30,23 +29,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
-    setUsuario(null);
-    localStorage.removeItem('usuario');
+    setUser(null);
+    localStorage.removeItem('user');
   };
 
-  React.useEffect(() => {
-    const savedUser = localStorage.getItem('usuario');
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
     if (savedUser) {
-      setUsuario(JSON.parse(savedUser));
+      setUser(JSON.parse(savedUser));
     }
   }, []);
 
   return (
     <AuthContext.Provider value={{
-      usuario,
+      user,
       login,
       logout,
-      isAuthenticated: !!usuario,
+      isAuthenticated: !!user,
     }}>
       {children}
     </AuthContext.Provider>

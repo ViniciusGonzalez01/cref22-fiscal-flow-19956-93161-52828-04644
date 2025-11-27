@@ -1,145 +1,140 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  ClipboardList, Calendar, AlertTriangle, Building2, Map, Search
-} from 'lucide-react';
-import { StatsCard } from '@/components/StatsCard';
-import { FiscalizacaoCard } from '@/components/FiscalizacaoCard';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import { mockStats, mockFiscalizacoes } from '@/data/mockData';
+import { MainLayout } from '@/components/MainLayout';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { CreditCard, Users, TrendingUp, Activity } from 'lucide-react';
 
 export default function Dashboard() {
-  const { usuario } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<string | null>(null);
 
-  const fiscalizacoesAgendadas = mockFiscalizacoes.filter(f => f.status === 'Agendada');
-  const ultimasFiscalizacoes = mockFiscalizacoes
-    .filter(f => f.status === 'Concluída' || f.status === 'Retorno Agendado')
-    .slice(0, 3);
-
-  const handleCardClick = (type: string) => {
-    setFilter(type);
-  };
+  const canViewPlans = user?.role === 'Gestor de Rede' || user?.role === 'Gestor de Escola';
 
   return (
-    <div className="container mx-auto px-4 py-6 space-y-6">
-      {/* Welcome Section */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground">Olá, {usuario?.nome}!</h2>
-        <p className="text-muted-foreground">Confira suas fiscalizações e métricas</p>
+    <MainLayout>
+      <div className="p-6 space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">
+            Bem-vindo, {user?.nome}
+          </h1>
+          <p className="text-muted-foreground mt-2">
+            {user?.role} - Painel de Controle
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total de Usuários</CardTitle>
+              <Users className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">1,284</div>
+              <p className="text-xs text-muted-foreground">+12% em relação ao mês anterior</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Receita Mensal</CardTitle>
+              <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">R$ 45.231</div>
+              <p className="text-xs text-muted-foreground">+8% em relação ao mês anterior</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Taxa de Atividade</CardTitle>
+              <Activity className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">87%</div>
+              <p className="text-xs text-muted-foreground">+3% em relação à semana anterior</p>
+            </CardContent>
+          </Card>
+
+          {canViewPlans && (
+            <Card className="bg-primary text-primary-foreground">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Seu Plano</CardTitle>
+                <CreditCard className="h-4 w-4" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  {user.role === 'Gestor de Rede' ? 'Intermediário' : 'Básico'}
+                </div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="mt-2"
+                  onClick={() => navigate('/planos')}
+                >
+                  Ver Planos
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Atividades Recentes</CardTitle>
+              <CardDescription>Últimas ações no sistema</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <div className="ml-4 space-y-1">
+                    <p className="text-sm font-medium">Novo usuário cadastrado</p>
+                    <p className="text-sm text-muted-foreground">Há 5 minutos</p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <div className="ml-4 space-y-1">
+                    <p className="text-sm font-medium">Relatório mensal gerado</p>
+                    <p className="text-sm text-muted-foreground">Há 2 horas</p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <div className="ml-4 space-y-1">
+                    <p className="text-sm font-medium">Backup realizado com sucesso</p>
+                    <p className="text-sm text-muted-foreground">Há 5 horas</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Ações Rápidas</CardTitle>
+              <CardDescription>Acesso rápido às funcionalidades</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <Button className="w-full justify-start" variant="outline">
+                Adicionar Novo Usuário
+              </Button>
+              <Button className="w-full justify-start" variant="outline">
+                Gerar Relatório
+              </Button>
+              {canViewPlans && (
+                <Button
+                  className="w-full justify-start"
+                  variant="outline"
+                  onClick={() => navigate('/planos')}
+                >
+                  Gerenciar Plano
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+        </div>
       </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard
-          title="Total Fiscalizações"
-          value={mockStats.totalFiscalizacoes}
-          icon={ClipboardList}
-          variant="default"
-          onClick={() => handleCardClick('total')}
-        />
-        <StatsCard
-          title="Agendadas"
-          value={mockStats.agendadas}
-          icon={Calendar}
-          variant="warning"
-          onClick={() => handleCardClick('agendadas')}
-        />
-        <StatsCard
-          title="Autuações"
-          value={mockStats.autuacoes}
-          icon={AlertTriangle}
-          variant="destructive"
-          onClick={() => handleCardClick('autuacoes')}
-        />
-        <StatsCard
-          title="Empresas Ativas"
-          value={mockStats.empresasAtivas}
-          icon={Building2}
-          variant="success"
-          onClick={() => handleCardClick('empresas')}
-        />
-      </div>
-
-      {/* Próximas Fiscalizações */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-foreground">Suas Próximas Fiscalizações</h3>
-          <Button 
-            variant="outline" 
-            size="sm"
-            onClick={() => navigate('/fiscalizacoes')}
-          >
-            Ver todas
-          </Button>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {fiscalizacoesAgendadas.map((fisc) => (
-            <FiscalizacaoCard
-              key={fisc.id}
-              fiscalizacao={fisc}
-              onClick={() => navigate(`/fiscalizacao/${fisc.id}`)}
-            />
-          ))}
-        </div>
-        {fiscalizacoesAgendadas.length === 0 && (
-          <p className="text-center text-muted-foreground py-8">Nenhuma fiscalização agendada</p>
-        )}
-      </section>
-
-      {/* Últimas Fiscalizações */}
-      <section className="space-y-3">
-        <h3 className="text-lg font-semibold text-foreground">Suas Últimas Fiscalizações</h3>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {ultimasFiscalizacoes.map((fisc) => (
-            <FiscalizacaoCard
-              key={fisc.id}
-              fiscalizacao={fisc}
-              onClick={() => navigate(`/fiscalizacao/${fisc.id}`)}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Quick Actions */}
-      <section className="space-y-3">
-        <h3 className="text-lg font-semibold text-foreground">Ações Rápidas</h3>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          <Button 
-            className="h-auto py-4 flex-col gap-2" 
-            onClick={() => navigate('/nova-fiscalizacao')}
-          >
-            <ClipboardList className="h-6 w-6" />
-            <span>Registrar Visita</span>
-          </Button>
-          <Button 
-            variant="outline" 
-            className="h-auto py-4 flex-col gap-2"
-            onClick={() => navigate('/rota-fiscalizacoes')}
-          >
-            <Map className="h-6 w-6" />
-            <span>Ver Rotas</span>
-          </Button>
-          <Button 
-            variant="outline" 
-            className="h-auto py-4 flex-col gap-2"
-            onClick={() => navigate('/pesquisar-profissional')}
-          >
-            <Search className="h-6 w-6" />
-            <span>Buscar Profissional</span>
-          </Button>
-          <Button 
-            variant="outline" 
-            className="h-auto py-4 flex-col gap-2"
-            onClick={() => navigate('/pesquisar-estabelecimento')}
-          >
-            <Building2 className="h-6 w-6" />
-            <span>Buscar Estabelecimento</span>
-          </Button>
-        </div>
-      </section>
-    </div>
+    </MainLayout>
   );
 }
